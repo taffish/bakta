@@ -1,106 +1,30 @@
-# taf-bakta
+# Bakta
 
-Bakta for reproducible bacterial, plasmid and MAG annotation, with an optional
-local-only browser viewer. The default command remains the upstream CLI.
+Bakta produces structured genome annotations and supporting reports.
 
-## Package Identity
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- name / command / kind: `bakta` / `taf-bakta` / `tool`
-- package: `1.12.2-r1`; image: `ghcr.io/taffish/bakta:1.12.2-r1`
-- wrapper license: Apache-2.0; Bakta and Bakta Web UI: GPL-3.0
-- native platform: **linux/amd64 only**; no GPU required
-- upstream: [Bakta v1.12.2](https://github.com/oschwengers/bakta/releases/tag/v1.12.2)
-- fixed commit: `18be6c2b75d6ef708da4a1edf1dd37dbdd899b12`
-- codeload SHA256: `828afd3b4f7dcb0ebb51e12c8daecfe9258262b52d3c01db8ea23413c4bf1e05`
-- fixed Web UI: `v1.4.0`, commit `3bb62efac08b7f0b14384336569d93f22f6b5728`
-- database contract: Bakta DB 6.0, explicitly selected full/light, plus AMRFinder 2026-08-07.1
+**TAFFISH Tool** · `bakta` · `1.12.2-r1` · [Upstream](https://bakta.readthedocs.io/) · [TAFFISH Hub](https://taffish.github.io/en/apps/bakta/1.12.2-r1/)
 
-## What This App Packages
+**[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Web Interface](#web-interface) · [Inputs and Outputs](#inputs-and-outputs) · [Citation](#license-and-citation)**
 
-The exact upstream Bakta source is installed without scientific-code patches,
-on the official 1.12.0 runtime pinned by digest
-`sha256:4cb7c3f8327483d661013b5bcbb33f0dc71119d661c4c887ec1dce6d81542c60`.
-DIAMOND is the upstream-required 2.2.0 linux-64 package, pinned by SHA256.
-The Dockerfile also pins the temporary setuptools/wheel inputs; no resolver
-silently upgrades the base runtime's Python dependencies.
+## Installation
 
-Bakta 1.12.2 restores circular plots for `--meta`. The packaging adds a
-transactional fixed-resource installer and a local-only entry to the official
-Bakta Web viewing components. It does not add a cloud submission service.
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-## Scope
-
-Supported surfaces: CLI genome/protein annotation; `bakta_io` conversions;
-`bakta_plot` PNG/SVG; local JSON statistics, searchable annotation table,
-genome browser and circular-plot SVG export. The viewer uses upstream result
-parsing and coordinate conversion, not a replacement scientific implementation.
-
-Not included: production databases in the image; cloud jobs, Kubernetes,
-accounts/admin APIs, Baktfold workflows, a native ARM build, or a claim of
-complete scientific validation of arbitrary genomes. The bundled reduced
-upstream test database and AMR test snapshot are **smoke fixtures only**.
-
-## Container Contents
-
-- `bakta`, `bakta_db`, `bakta_proteins`, `bakta_io`, `bakta_plot`
-- Python/Biopython, Pyrodigal, PyHMMER, pyCirclize/Matplotlib
-- DIAMOND 2.2.0, BLAST+ 2.17.0, AMRFinderPlus 4.2.7 (including updater/indexer),
-  tRNAscan-SE 2.0.12, Aragorn 1.2.41, Infernal 1.1.5, PILER-CR 1.06
-- `bakta-download-db-6.0`: fixed, explicit, atomic database setup/verification
-- `bakta-viewer`: local static HTTP service, lifecycle and security adapter
-- `bakta-smoke`: independent offline installation probes; not a production workflow
-- upstream licenses and Web dependency notices under `/usr/local/share/licenses/`
-
-No Node runtime or npm cache is needed at runtime. The final stage removes
-Conda package caches, headers and development manuals while preserving runtime
-libraries, scientific data and licenses.
-
-## Installation and Usage
+Container platforms: `linux/amd64`.
 
 ```sh
+taf update
 taf install bakta 1.12.2-r1
-taf-bakta --help
-taf-bakta bakta --help
-taf-bakta -- --version
-taf-bakta --db /bakta-db --output results --prefix sample --threads 4 genome.fna
-taf-bakta bakta_proteins --db /bakta-db --output proteins-out proteins.faa
-taf-bakta bakta_plot --output plots results/sample.json
-taf-bakta bakta_io --output converted results/sample.json
 ```
 
-Before publication use `taf build` and `target/taf-bakta-v1.12.2-r1`;
-`taf install --from .` is another local-install route. The examples assume a
-prepared database exposed at `/bakta-db` as described below.
+## Data and Databases
 
-## Command Mode
+<details>
+<summary>Resources, Databases, and Platform</summary>
 
-`--help`, `--version` and `--compile` are wrapper options. Use an explicit
-executable for upstream help/subcommands, e.g. `taf-bakta bakta_db list`.
-Option-leading arguments go to default `bakta`; `--` also passes upstream
-options. A filename-leading invocation must be `taf-bakta bakta INPUT.fna`,
-because the wrapper otherwise interprets the first word as a command.
-
-With the current core, retain literal quotes around values/paths containing
-spaces (ordinary shell quotes alone do not survive command compilation):
-
-```sh
-taf-bakta --db /bakta-db --strain '"Lab strain"' --output '"result folder"' genome.fna
-```
-
-## Inputs and Output Notes
-
-Inputs are bacterial/plasmid/MAG FASTA (also compressed), compatible databases,
-optional trusted proteins/HMMs, replicon metadata and user regions. These
-project-specific inputs are not globally downloaded for the user.
-
-Outputs include JSON, GFF3, GenBank, EMBL, nucleotide/protein FASTA, annotation
-and inference tables, TXT statistics and PNG/SVG plots. Bakta refuses an
-existing output directory unless `--force` is explicitly supplied.
-The CLI `--force` policy is separate from the immutable database installer.
-
-## Resources, Databases, and Platform
-
-### Fixed resources and licensing
+#### Fixed resources and licensing
 
 Bakta requires DB schema 6. The [DB 6.0 Zenodo record](https://zenodo.org/records/14916843)
 declares **CC-BY-4.0**, open access, by Oliver Schwengers (2025). Preserve its
@@ -131,7 +55,7 @@ catalog metadata and invokes the latest AMR updater. It does not supply this
 helper's fixed snapshot, lock, staging or atomic-install contract. Do not run
 upstream updates against a prepared TAFFISH shared root.
 
-### Personal installation
+#### Personal installation
 
 Choose one type explicitly; there is no default full download:
 
@@ -149,7 +73,7 @@ tmpfs is not suitable. Download caches and installation locks are siblings of
 the destination. Setup needs network and a writable **actual host bind**;
 normal annotation does not download anything and can run offline.
 
-### Administrator once, ordinary users thereafter
+#### Administrator once, ordinary users thereafter
 
 An administrator can create
 `/usr/local/share/taffish/databases/bakta` (or the analogous `/opt` path), then
@@ -171,7 +95,7 @@ An actual administrator-owned root is read-only to ordinary users, who need no
 sudo or network for reuse. A personally owned 0644 database remains writable
 by its owner: permissions alone do not make it administrator-owned.
 
-### Discovery, override, integrity and fallback
+#### Discovery, override, integrity and fallback
 
 Mount priority: `TAFFISH_BAKTA_DB_PATH`, then
 `~/.local/share/taffish/databases/bakta/6.0-amr2026-08-07.1`,
@@ -203,7 +127,7 @@ Docker/Podman request `--platform linux/amd64` intrinsically. ARM host execution
 would be emulation, not native ARM support. ARM-native Apptainer cannot execute
 this x86-64 SIF; use an x86-64 Linux host. No backend exception is implied.
 
-### Interrupted downloads, corrupt inputs and repair
+#### Interrupted downloads, corrupt inputs and repair
 
 Installation uses a private 0700 cache, a nonblocking advisory lock, HTTPS
 Range resume with bounded retries, size/checksum checks, safe tar extraction,
@@ -250,7 +174,63 @@ Install to a new physical root, verify it, switch DB_PATH, and retain the old
 root until consumers have migrated. This also avoids losing a usable database
 during an interrupted update.
 
-## Local Browser Viewer
+</details>
+
+## Quick Start
+
+Check the command reference for the separate database helper.
+
+```sh
+taf-bakta-v1.12.2-r1 bakta_db --help
+```
+
+Read the native usage text in the terminal. The launcher has a separate help page.
+
+## Usage
+
+### Installation and Usage
+
+```sh
+taf install bakta 1.12.2-r1
+taf-bakta --help
+taf-bakta bakta --help
+taf-bakta -- --version
+taf-bakta --db /bakta-db --output results --prefix sample --threads 4 genome.fna
+taf-bakta bakta_proteins --db /bakta-db --output proteins-out proteins.faa
+taf-bakta bakta_plot --output plots results/sample.json
+taf-bakta bakta_io --output converted results/sample.json
+```
+
+For local testing, use `taf build` and `target/taf-bakta-v1.12.2-r1`;
+`taf install --from .` is another local-install route. The examples assume a
+prepared database exposed at `/bakta-db` as described below.
+
+### Command Mode
+
+`--help`, `--version` and `--compile` are wrapper options. Use an explicit
+executable for upstream help/subcommands, e.g. `taf-bakta bakta_db list`.
+Option-leading arguments go to default `bakta`; `--` also passes upstream
+options. A filename-leading invocation must be `taf-bakta bakta INPUT.fna`,
+because the wrapper otherwise interprets the first word as a command.
+
+With the current core, retain literal quotes around values/paths containing
+spaces (ordinary shell quotes alone do not survive command compilation):
+
+```sh
+taf-bakta --db /bakta-db --strain '"Lab strain"' --output '"result folder"' genome.fna
+```
+
+### TAFFISH help
+
+```sh
+taf-bakta-v1.12.2-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/bakta/1.12.2-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Web Interface
+
+### Local Browser Viewer
 
 ```sh
 TAFFISH_CONTAINER_BACKEND=docker \
@@ -301,7 +281,97 @@ links are explicit external
 navigation. Example JSON is bundled. Exported circular SVG is a viewer
 visualization, not a new annotation result. No noVNC/X11 desktop is involved.
 
-## Source, Build and Reproducibility Boundary
+## Inputs and Outputs
+
+### Inputs and Output Notes
+
+Inputs are bacterial/plasmid/MAG FASTA (also compressed), compatible databases,
+optional trusted proteins/HMMs, replicon metadata and user regions. These
+project-specific inputs are not globally downloaded for the user.
+
+Outputs include JSON, GFF3, GenBank, EMBL, nucleotide/protein FASTA, annotation
+and inference tables, TXT statistics and PNG/SVG plots. Bakta refuses an
+existing output directory unless `--force` is explicitly supplied.
+The CLI `--force` policy is separate from the immutable database installer.
+
+## Technical Details
+
+Release: [v1.12.2-r1](https://github.com/taffish/bakta/tree/v1.12.2-r1) · [Package manifest](https://github.com/taffish/bakta/blob/5c67812da9f71570477b39c838846764258ab0d0/taffish.toml) · Image: `ghcr.io/taffish/bakta:1.12.2-r1`
+
+<details>
+<summary>Package overview</summary>
+
+Bakta for reproducible bacterial, plasmid and MAG annotation, with an optional
+local-only browser viewer. The default command remains the upstream CLI.
+
+</details>
+
+<details>
+<summary>Package Identity</summary>
+
+- name / command / kind: `bakta` / `taf-bakta` / `tool`
+- package: `1.12.2-r1`; image: `ghcr.io/taffish/bakta:1.12.2-r1`
+- wrapper license: Apache-2.0; Bakta and Bakta Web UI: GPL-3.0
+- native platform: **linux/amd64 only**; no GPU required
+- upstream: [Bakta v1.12.2](https://github.com/oschwengers/bakta/releases/tag/v1.12.2)
+- fixed commit: `18be6c2b75d6ef708da4a1edf1dd37dbdd899b12`
+- codeload SHA256: `828afd3b4f7dcb0ebb51e12c8daecfe9258262b52d3c01db8ea23413c4bf1e05`
+- fixed Web UI: `v1.4.0`, commit `3bb62efac08b7f0b14384336569d93f22f6b5728`
+- database contract: Bakta DB 6.0, explicitly selected full/light, plus AMRFinder 2026-08-07.1
+
+</details>
+
+<details>
+<summary>What This App Packages</summary>
+
+The exact upstream Bakta source is installed without scientific-code patches,
+on the official 1.12.0 runtime pinned by digest
+`sha256:4cb7c3f8327483d661013b5bcbb33f0dc71119d661c4c887ec1dce6d81542c60`.
+DIAMOND is the upstream-required 2.2.0 linux-64 package, pinned by SHA256.
+The Dockerfile also pins the temporary setuptools/wheel inputs; no resolver
+silently upgrades the base runtime's Python dependencies.
+
+Bakta 1.12.2 restores circular plots for `--meta`. The packaging adds a
+transactional fixed-resource installer and a local-only entry to the official
+Bakta Web viewing components. It does not add a cloud submission service.
+
+</details>
+
+<details>
+<summary>Scope</summary>
+
+Supported surfaces: CLI genome/protein annotation; `bakta_io` conversions;
+`bakta_plot` PNG/SVG; local JSON statistics, searchable annotation table,
+genome browser and circular-plot SVG export. The viewer uses upstream result
+parsing and coordinate conversion, not a replacement scientific implementation.
+
+Not included: production databases in the image; cloud jobs, Kubernetes,
+accounts/admin APIs, Baktfold workflows, a native ARM build, or a claim of
+complete scientific validation of arbitrary genomes. The bundled reduced
+upstream test database and AMR test snapshot are **smoke fixtures only**.
+
+</details>
+
+<details>
+<summary>Container Contents</summary>
+
+- `bakta`, `bakta_db`, `bakta_proteins`, `bakta_io`, `bakta_plot`
+- Python/Biopython, Pyrodigal, PyHMMER, pyCirclize/Matplotlib
+- DIAMOND 2.2.0, BLAST+ 2.17.0, AMRFinderPlus 4.2.7 (including updater/indexer),
+  tRNAscan-SE 2.0.12, Aragorn 1.2.41, Infernal 1.1.5, PILER-CR 1.06
+- `bakta-download-db-6.0`: fixed, explicit, atomic database setup/verification
+- `bakta-viewer`: local static HTTP service, lifecycle and security adapter
+- `bakta-smoke`: independent offline installation probes; not a production workflow
+- upstream licenses and Web dependency notices under `/usr/local/share/licenses/`
+
+No Node runtime or npm cache is needed at runtime. The final stage removes
+Conda package caches, headers and development manuals while preserving runtime
+libraries, scientific data and licenses.
+
+</details>
+
+<details>
+<summary>Source, Build and Reproducibility Boundary</summary>
 
 Build from the app root, matching the unchanged canonical Action:
 
@@ -318,7 +388,10 @@ recovery copy must match the original checksum; adopting new materials needs a
 new identity and complete verification, not skipped TLS/checksums or a blind
 lockfile refresh. Provenance receipts are not a substitute for an input lock.
 
-## Tests and Smoke Test
+</details>
+
+<details>
+<summary>Tests and Smoke Test</summary>
 
 Independent manifest probes check all commands, version/provenance, dependency
 versions, a real three-CDS annotation, `--meta` plots, JSON conversion,
@@ -370,9 +443,21 @@ notice files. Source/image identities and raw verification receipts are kept
 in the maintainer evidence archive. Local validation and publish dry-run do
 not mean that an image, tag, Release or Index record has been published.
 
-## References
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0.
+
+### References
 
 - [Bakta manual](https://bakta.readthedocs.io/)
 - [Bakta](https://doi.org/10.1099/mgen.0.000685)
 - [Bakta Web](https://doi.org/10.1093/nar/gkaf335)
 - [Official Web source](https://github.com/ag-computational-bio/bakta-web-ui/tree/3bb62efac08b7f0b14384336569d93f22f6b5728)
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
