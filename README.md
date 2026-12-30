@@ -8,6 +8,14 @@ Bakta produces structured genome annotations and supporting reports.
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Web Interface](#web-interface) · [Inputs and Outputs](#inputs-and-outputs) · [Citation](#license-and-citation)**
 
+## What's Included
+
+Bakta 1.12.2 ships for Linux amd64. Select a program by name after the launcher.
+
+- **Annotation** — `bakta` is the default genome annotator. `bakta_proteins` handles protein input.
+- **Results** — `bakta_io` and `bakta_plot` handle output files and plots. `bakta-viewer` serves Bakta Web UI 1.4.0 locally for browsing JSON results.
+- **Databases** — `bakta_db` is the upstream downloader and can query changing online records. `bakta-download-db-6.0` downloads a fixed light or full database. Production data are separate.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
