@@ -8,7 +8,7 @@ Bakta is developed by the [Bakta project](https://bakta.readthedocs.io/). [TAFFI
 
 **TAFFISH Tool** · `bakta` · `1.12.2-r1`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/bakta/1.12.2-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/bakta/1.12.2-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bakta) and [GHCR](https://github.com/taffish/bakta/pkgs/container/bakta).
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Web Interface](#web-interface) · [Inputs and Outputs](#inputs-and-outputs) · [Citation](#license-and-citation)**
