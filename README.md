@@ -2,9 +2,14 @@
 
 Bakta produces structured genome annotations and supporting reports.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+Bakta is developed by the [Bakta project](https://bakta.readthedocs.io/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `bakta` · `1.12.2-r1` · [Upstream](https://bakta.readthedocs.io/) · [TAFFISH Hub](https://taffish.github.io/en/apps/bakta/1.12.2-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bakta` · `1.12.2-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/bakta/1.12.2-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bakta) and [GHCR](https://github.com/taffish/bakta/pkgs/container/bakta).
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Web Interface](#web-interface) · [Inputs and Outputs](#inputs-and-outputs) · [Citation](#license-and-citation)**
 
